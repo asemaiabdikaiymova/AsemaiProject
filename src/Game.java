@@ -6,7 +6,7 @@ public class Game {
     Random rnd = new Random();
 
     int maxNum = 100;
-    int maxTries = 10;
+    int maxTries = 10; //доп функция
 
     // главный метод который все запускает
     public void startGame() {
@@ -17,7 +17,6 @@ public class Game {
         System.out.println("У тебя 10 попыток чтобы угадать");
         System.out.println("---------------------------------");
         boolean playing = true;
-
         while (playing) {
             playGame();  // играем один раз
 
@@ -30,22 +29,18 @@ public class Game {
                 playing = false;
             }
         }
-
         System.out.println("Пока! Заходи еще!");
     }
 
     // метод где происходит угадывание
-    void playGame() {
+    void playRound() {
         int secret = rnd.nextInt(maxNum) + 1;
         int tries = 0;
         boolean win = false;
-
         System.out.println();
         System.out.println("Я загадал число, попробуй угадать!");
-
         while (tries < maxTries && !win) {
             System.out.print("Твоя догадка: ");
-
             int guess = getNumberFromUser();
             tries++;
 
@@ -66,7 +61,6 @@ public class Game {
                 System.out.println("Осталось попыток: " + (maxTries - tries));
             }
         }
-
         if (!win) {
             System.out.println("Увы, попытки кончились. Я загадал " + secret);
         }
@@ -82,7 +76,6 @@ public class Game {
         }
 
         int num = sc.nextInt();
-
         // проверяем что число в правильном диапазоне
         if (num < 1 || num > maxNum) {
             System.out.print("Число должно быть от 1 до " + maxNum + ". Введи еще раз: ");
