@@ -33,7 +33,7 @@ public class Game {
     }
 
     // метод где происходит угадывание
-    void playRound() {
+    void playGame() { //playRound
         int secret = rnd.nextInt(maxNum) + 1;
         int tries = 0;
         boolean win = false;
